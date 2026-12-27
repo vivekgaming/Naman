@@ -1,0 +1,8 @@
+{
+  "name": "Remix Duskblade",
+  "description": "Offline 2D shadow silhouette fighting game with smooth animations, responsive touch controls, progressive stages, and tamper-protected saves.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
