@@ -814,7 +814,7 @@
 
         <div class="fighter-cluster enemy">
           <div class="fighter-meta">
-            <span class="fighter-name" id="enemy-name">TARO</span>
+            <span class="fighter-name" id="enemy-name">SORA</span>
             <span class="fighter-role" id="enemy-role">BRAWLER</span>
             <div class="round-dots" id="enemy-dots"><div class="dot enemy"></div><div class="dot enemy"></div></div>
           </div>
@@ -1010,7 +1010,7 @@
         "TIP: Tap BST (R) for Tempest Slam — unleash a ground shockwave that shakes the arena!",
         "TIP: Crouch beneath high punches, then counter with a Low Sweep Kick.",
         "TIP: Chain Punch into Kick before recovery ends to land multi-hit combos.",
-        "TIP: Each level unlocks a tougher rival with a unique build, arena, and fighting style.",
+        "TIP: Each level pits you against a faster, tougher Sora in a new arena.",
         "TIP: Stay focused at low health — watch the enemy's windup and turn the fight around.",
         "TIP: Save your SP bar for 100% and land Shadow Surge for devastating damage."
       ];
@@ -1036,106 +1036,131 @@
       const PLAYER_LOOK = {
         name: "KURO",
         role: "AVENGER",
-        skin: "#cf9e7a",
-        skinShade: "#8f6244",
-        hair: "#1a171c",
-        top: "#29262c",
-        topAccent: "#443d48",
-        pants: "#1b1c22",
+        spriteKey: "kuro",
+        standH: 266,
         sash: "#d6323e",
         sashDark: "#7a141d",
         wraps: "#d6323e",
-        boots: "#161418",
-        headgear: "headband",
-        widthScale: 1.02,
-        heightScale: 1.0,
-        voicePitch: 118,
-        isFemale: false,
-        hasArmor: false,
-        hasCape: false,
-        hasBeard: true
+        voicePitch: 162,
+        isMasked: false
+      };
+
+      const SORA_BASE = {
+        name: "SORA",
+        spriteKey: "sora",
+        standH: 292,
+        sash: "#d4af37",
+        sashDark: "#7d5e10",
+        wraps: "#ff9f1c",
+        voicePitch: 108,
+        isMasked: true
       };
 
       const STAGES = [
         {
           id: 1, name: "Old Harbor Dock", theme: "harbor", rain: false,
-          enemy: {
-            name: "TARO", role: "BRAWLER", maxHp: 85,
-            skin: "#d6a481", skinShade: "#936548", hair: "#211b17",
-            top: "#3b4238", topAccent: "#566052", pants: "#24272c",
-            sash: "#e5a031", sashDark: "#8f5b0d", wraps: "#e5a031", boots: "#1c1917",
-            headgear: "short", widthScale: 1.0, heightScale: 0.99,
-            voicePitch: 124, isFemale: false, hasArmor: false, hasCape: false, hasBeard: false
-          },
+          enemy: { ...SORA_BASE, role: "INITIATE", maxHp: 88 },
           ai: { agg: 0.30, blk: 0.14, sp: 0.25, abil: 0.06, interval: 0.60, dmg: 0.72, spd: 0.88 },
           rim: "#ffb86c", floorLine: "#52443c", mote: "#ffca7a"
         },
         {
           id: 2, name: "Kyoto Alleyway", theme: "kyoto", rain: true,
-          enemy: {
-            name: "HANA", role: "SPRINTER", maxHp: 95,
-            skin: "#e1b89d", skinShade: "#a57960", hair: "#16131c",
-            top: "#223042", topAccent: "#384d68", pants: "#191c26",
-            sash: "#32c4b4", sashDark: "#166e64", wraps: "#32c4b4", boots: "#15161c",
-            headgear: "hair", widthScale: 0.90, heightScale: 0.96,
-            voicePitch: 215, isFemale: true, hasArmor: false, hasCape: false, hasBeard: false
-          },
-          ai: { agg: 0.42, blk: 0.22, sp: 0.38, abil: 0.14, interval: 0.48, dmg: 0.80, spd: 1.02 },
+          enemy: { ...SORA_BASE, role: "CHALLENGER", maxHp: 98 },
+          ai: { agg: 0.42, blk: 0.22, sp: 0.38, abil: 0.14, interval: 0.48, dmg: 0.80, spd: 1.00 },
           rim: "#88f2e6", floorLine: "#3b4752", mote: "#b6fff6"
         },
         {
           id: 3, name: "Abandoned Foundry", theme: "foundry", rain: false,
-          enemy: {
-            name: "KENJI", role: "IRON FIST", maxHp: 110,
-            skin: "#c58e69", skinShade: "#7f5236", hair: "#1f1916",
-            top: "#4a2c22", topAccent: "#6b4333", pants: "#2b2522",
-            sash: "#d97724", sashDark: "#7d3d0c", wraps: "#b58b4e", boots: "#1c1512",
-            headgear: "topknot", widthScale: 1.15, heightScale: 1.04,
-            voicePitch: 96, isFemale: false, hasArmor: true, hasCape: false, hasBeard: true
-          },
-          ai: { agg: 0.48, blk: 0.29, sp: 0.46, abil: 0.20, interval: 0.43, dmg: 0.88, spd: 0.95 },
+          enemy: { ...SORA_BASE, role: "IRON FIST", maxHp: 112 },
+          ai: { agg: 0.48, blk: 0.29, sp: 0.46, abil: 0.20, interval: 0.43, dmg: 0.88, spd: 0.96 },
           rim: "#ff9b54", floorLine: "#5e3e33", mote: "#ffb366"
         },
         {
           id: 4, name: "Bamboo Sanctuary", theme: "bamboo", rain: false,
-          enemy: {
-            name: "MEI", role: "SENTINEL", maxHp: 118,
-            skin: "#e3bfa5", skinShade: "#a87e65", hair: "#18181f",
-            top: "#1f3a31", topAccent: "#315b4d", pants: "#182421",
-            sash: "#66d9b8", sashDark: "#25705c", wraps: "#66d9b8", boots: "#141918",
-            headgear: "hat", widthScale: 0.93, heightScale: 0.98,
-            voicePitch: 202, isFemale: true, hasArmor: false, hasCape: false, hasBeard: false
-          },
-          ai: { agg: 0.54, blk: 0.35, sp: 0.52, abil: 0.26, interval: 0.39, dmg: 0.94, spd: 1.05 },
+          enemy: { ...SORA_BASE, role: "SENTINEL", maxHp: 122 },
+          ai: { agg: 0.54, blk: 0.35, sp: 0.52, abil: 0.26, interval: 0.39, dmg: 0.94, spd: 1.04 },
           rim: "#a0f5df", floorLine: "#31574e", mote: "#ccfff0"
         },
         {
           id: 5, name: "Rooftop Helipad", theme: "rooftop", rain: true,
-          enemy: {
-            name: "RYU", role: "ENFORCER", maxHp: 130,
-            skin: "#c99674", skinShade: "#855b40", hair: "#121216",
-            top: "#222530", topAccent: "#3d4254", pants: "#161820",
-            sash: "#ef4444", sashDark: "#7f1d1d", wraps: "#ef4444", boots: "#111216",
-            headgear: "visor", widthScale: 1.06, heightScale: 1.04,
-            voicePitch: 108, isFemale: false, hasArmor: true, hasCape: false, hasBeard: false
-          },
-          ai: { agg: 0.62, blk: 0.40, sp: 0.60, abil: 0.32, interval: 0.34, dmg: 1.0, spd: 1.09 },
+          enemy: { ...SORA_BASE, role: "ENFORCER", maxHp: 134 },
+          ai: { agg: 0.62, blk: 0.40, sp: 0.60, abil: 0.32, interval: 0.34, dmg: 1.00, spd: 1.08 },
           rim: "#ff7272", floorLine: "#4b5263", mote: "#ff9999"
         },
         {
           id: 6, name: "Obsidian Shrine", theme: "shrine", rain: false,
-          enemy: {
-            name: "SORA", role: "GRANDMASTER", maxHp: 145,
-            skin: "#a88169", skinShade: "#694b3a", hair: "#0c0a0e",
-            top: "#16141a", topAccent: "#342c33", pants: "#121016",
-            sash: "#d4af37", sashDark: "#7d5e10", wraps: "#ff9f1c", boots: "#110d10",
-            headgear: "horns", widthScale: 1.18, heightScale: 1.07,
-            voicePitch: 86, isFemale: false, hasArmor: true, hasCape: true, hasBeard: false
-          },
+          enemy: { ...SORA_BASE, role: "GRANDMASTER", maxHp: 148 },
           ai: { agg: 0.70, blk: 0.46, sp: 0.68, abil: 0.40, interval: 0.29, dmg: 1.08, spd: 1.12 },
           rim: "#ffaa52", floorLine: "#6a3430", mote: "#ff9e44"
         }
       ];
+
+      /* -------------------- REALISTIC TRANSPARENT SPRITE PACK -------------------- */
+      const SPRITE_META = {
+        kuro_idle:     { origW: 424, origH: 625, anchorX: 0.5372, supportX: 0.5425, torsoX: 0.5367 },
+        kuro_walk:     { origW: 392, origH: 636, anchorX: 0.5903, supportX: 0.5344, torsoX: 0.5620 },
+        kuro_punch:    { origW: 484, origH: 624, anchorX: 0.3904, supportX: 0.4112, torsoX: 0.4849 },
+        kuro_kick:     { origW: 600, origH: 601, anchorX: 0.3742, supportX: 0.3600, torsoX: 0.4250 },
+        kuro_block:    { origW: 395, origH: 600, anchorX: 0.5005, supportX: 0.5076, torsoX: 0.5052 },
+        kuro_jump:     { origW: 382, origH: 593, anchorX: 0.0679, supportX: 0.0654, torsoX: 0.5706 },
+        kuro_crouch:   { origW: 391, origH: 504, anchorX: 0.5072, supportX: 0.5064, torsoX: 0.5266 },
+        kuro_hit:      { origW: 541, origH: 637, anchorX: 0.4998, supportX: 0.5758, torsoX: 0.5368 },
+        kuro_knockout: { origW: 588, origH: 202, anchorX: 0.6140, supportX: 0.6148, torsoX: 0.5321 },
+        sora_idle:     { origW: 435, origH: 626, anchorX: 0.5190, supportX: 0.5322, torsoX: 0.5237 },
+        sora_walk:     { origW: 409, origH: 638, anchorX: 0.6127, supportX: 0.5929, torsoX: 0.5271 },
+        sora_punch:    { origW: 513, origH: 621, anchorX: 0.4520, supportX: 0.4756, torsoX: 0.4883 },
+        sora_kick:     { origW: 522, origH: 620, anchorX: 0.3377, supportX: 0.2605, torsoX: 0.3992 },
+        sora_block:    { origW: 423, origH: 634, anchorX: 0.5508, supportX: 0.5567, torsoX: 0.5101 },
+        sora_jump:     { origW: 469, origH: 605, anchorX: 0.2876, supportX: 0.2122, torsoX: 0.5188 },
+        sora_crouch:   { origW: 467, origH: 550, anchorX: 0.4687, supportX: 0.4711, torsoX: 0.4536 },
+        sora_hit:      { origW: 406, origH: 641, anchorX: 0.5890, supportX: 0.5751, torsoX: 0.4459 },
+        sora_knockout: { origW: 565, origH: 221, anchorX: 0.3145, supportX: 0.2947, torsoX: 0.5067 }
+      };
+
+      const SPRITES = {};
+      let spritesLoadedCount = 0;
+      const SPRITE_KEYS = Object.keys(SPRITE_META);
+      SPRITE_KEYS.forEach((key) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => { spritesLoadedCount++; };
+        img.src = `./sprites/${key}.png`;
+        SPRITES[key] = img;
+      });
+
+      // Single zero-GC scratch canvas used for white impact flash & Phantom Dash afterimages
+      const flashCanvas = document.createElement("canvas");
+      const flashCtx = flashCanvas.getContext("2d");
+
+      function actionToPoseKey(action) {
+        switch (action) {
+          case "WALK_FORWARD":
+          case "WALK_BACK":
+            return "walk";
+          case "PUNCH":
+          case "SPECIAL":
+            return "punch";
+          case "KICK":
+          case "CROUCH_KICK":
+          case "JUMP_KICK":
+            return "kick";
+          case "BLOCK":
+          case "CROUCH_BLOCK":
+          case "BLOCKSTUN":
+            return "block";
+          case "JUMP":
+          case "SLAM":
+            return "jump";
+          case "CROUCH":
+            return "crouch";
+          case "HITSTUN":
+            return "hit";
+          case "KNOCKDOWN":
+            return "knockout";
+          default:
+            return "idle";
+        }
+      }
 
       const MOVES = {
         PUNCH:       { startup: 0.07, active: 0.09, recovery: 0.14, damage: 9,  reach: 134, kb: 195, hitstun: 0.25, blockstun: 0.13, eHit: 12, eBlk: 6, height: "HIGH", lunge: 125, hitstop: 0.032, shake: 6 },
@@ -1158,18 +1183,39 @@
         try { localStorage.setItem("sv_unlocked", String(unlockedLevel)); } catch (_) {}
       }
 
-      /* -------------------- ORIGINAL PROCEDURAL AUDIO ENGINE -------------------- */
+      /* -------------------- LOUD, RICH PROCEDURAL AUDIO ENGINE -------------------- */
       const Sound = (() => {
         let ctx = null;
         let master = null;
+        let compressor = null;
+        let sfxBus = null;
+        let voiceBus = null;
+        let musicBus = null;
         let noiseBuf = null;
+        let unlockedOnce = false;
         let enabled = true;
-        let tensionTimer = null;
-        let tensionStep = 0;
-        let tensionActive = false;
+
+        let musicPlaying = false;
+        let musicTimer = null;
+        let musicStep = 0;
+        let lowHealthActive = false;
         let hpRatioRef = 1;
 
         try { if (localStorage.getItem("sv_sound") === "0") enabled = false; } catch (_) {}
+
+        function buildNoiseBuffer(c) {
+          const len = Math.floor(c.sampleRate * 1.6);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          let b0 = 0, b1 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.985 * b0 + w * 0.08;
+            b1 = 0.90 * b1 + w * 0.22;
+            d[i] = Math.max(-1, Math.min(1, (b0 + b1 + w * 0.42) * 1.15));
+          }
+          return buf;
+        }
 
         function ensureCtx() {
           if (!enabled) return null;
@@ -1177,206 +1223,332 @@
             const AC = window.AudioContext || window.webkitAudioContext;
             if (!AC) return null;
             ctx = new AC();
+
+            // Dynamics compressor boosts perceived loudness dramatically on phone speakers without clipping
+            compressor = ctx.createDynamicsCompressor();
+            compressor.threshold.value = -16;
+            compressor.knee.value = 10;
+            compressor.ratio.value = 4.5;
+            compressor.attack.value = 0.003;
+            compressor.release.value = 0.14;
+
             master = ctx.createGain();
-            master.gain.value = 0.88;
+            master.gain.value = 1.18;
+
+            sfxBus = ctx.createGain();
+            sfxBus.gain.value = 1.0;
+
+            voiceBus = ctx.createGain();
+            voiceBus.gain.value = 1.1;
+
+            musicBus = ctx.createGain();
+            musicBus.gain.value = 0.52;
+
+            sfxBus.connect(compressor);
+            voiceBus.connect(compressor);
+            musicBus.connect(compressor);
+            compressor.connect(master);
             master.connect(ctx.destination);
-            // Pre-generate 1.5s pink-ish noise buffer (fast, zero GC!)
-            const len = Math.floor(ctx.sampleRate * 1.5);
-            noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-            const d = noiseBuf.getChannelData(0);
-            let b0 = 0, b1 = 0;
-            for (let i = 0; i < len; i++) {
-              const w = Math.random() * 2 - 1;
-              b0 = 0.99 * b0 + w * 0.06;
-              b1 = 0.92 * b1 + w * 0.18;
-              d[i] = Math.max(-1, Math.min(1, b0 + b1 + w * 0.32));
-            }
+
+            noiseBuf = buildNoiseBuffer(ctx);
           }
-          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+
+          if (ctx.state === "suspended" || ctx.state === "interrupted") {
+            ctx.resume().catch(() => {});
+          }
+
+          // iOS Safari & Chrome hardware unlock: play a 1-sample silent buffer once on first gesture
+          if (!unlockedOnce && ctx) {
+            try {
+              const s = ctx.createBufferSource();
+              s.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+              s.connect(ctx.destination);
+              s.start(0);
+              unlockedOnce = true;
+            } catch (_) {}
+          }
           return ctx;
         }
 
-        function playNoise(dur, fStart, fEnd, gainVal, q = 1.2, offset = 0) {
+        function duckMusic(dropTo = 0.22, holdSec = 0.22) {
+          if (!ctx || !musicBus) return;
+          const now = ctx.currentTime;
+          try {
+            musicBus.gain.cancelScheduledValues(now);
+            musicBus.gain.setValueAtTime(musicBus.gain.value, now);
+            musicBus.gain.linearRampToValueAtTime(dropTo, now + 0.015);
+            musicBus.gain.exponentialRampToValueAtTime(0.52, now + holdSec + 0.18);
+          } catch (_) {}
+        }
+
+        function playNoise(dur, fStart, fEnd, gainVal, q = 1.0, offset = 0, bus = null, filterType = "bandpass") {
           const c = ensureCtx();
           if (!c || !noiseBuf) return;
+          const target = bus || sfxBus;
           const now = c.currentTime;
           const src = c.createBufferSource();
           src.buffer = noiseBuf;
           const flt = c.createBiquadFilter();
-          flt.type = "bandpass";
+          flt.type = filterType;
           flt.Q.value = q;
           flt.frequency.setValueAtTime(fStart, now);
           flt.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), now + dur);
           const g = c.createGain();
           g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.009);
           g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          src.connect(flt).connect(g).connect(master);
-          src.start(now, offset % 0.6, dur + 0.02);
+          src.connect(flt).connect(g).connect(target);
+          src.start(now, Math.abs(offset) % 0.7, dur + 0.03);
         }
 
-        function playTone(freq, sweepTo, dur, gainVal, type = "sine") {
+        function playTone(freq, sweepTo, dur, gainVal, type = "sine", bus = null, delay = 0, lpFreq = 0) {
           const c = ensureCtx();
           if (!c) return;
-          const now = c.currentTime;
+          const target = bus || sfxBus;
+          const t0 = c.currentTime + delay;
           const osc = c.createOscillator();
           osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-          if (sweepTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, sweepTo), now + dur);
+          osc.frequency.setValueAtTime(Math.max(24, freq), t0);
+          if (sweepTo) osc.frequency.exponentialRampToValueAtTime(Math.max(20, sweepTo), t0 + dur);
           const g = c.createGain();
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(gainVal, now + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-          osc.connect(g).connect(master);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
+          g.gain.setValueAtTime(0.001, t0);
+          g.gain.linearRampToValueAtTime(gainVal, t0 + 0.007);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+          if (lpFreq > 0) {
+            const flt = c.createBiquadFilter();
+            flt.type = "lowpass";
+            flt.frequency.value = lpFreq;
+            osc.connect(flt).connect(g).connect(target);
+          } else {
+            osc.connect(g).connect(target);
+          }
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.03);
         }
 
-        // Formant-filtered procedural fighter vocalization (grunt / kiai / hurt / KO)
+        // Bold, unmistakable procedural fighter voices (dual detuned glottal oscillators + wide formants)
         function playVoice(basePitch, kind) {
           const c = ensureCtx();
           if (!c) return;
           const now = c.currentTime;
-          const isGrunt = kind === "attack";
           const isShout = kind === "shout";
           const isHurt = kind === "hurt";
           const isKo = kind === "ko";
-          const dur = isKo ? 0.56 : isShout ? 0.34 : isHurt ? 0.20 : 0.14;
+          const isMasked = basePitch < 125;
+          const dur = isKo ? 0.68 : isShout ? 0.40 : isHurt ? 0.25 : 0.19;
 
-          const osc = c.createOscillator();
-          osc.type = "sawtooth";
-          const p0 = basePitch * (isShout ? 1.28 : isGrunt ? 1.12 : isHurt ? 1.05 : 0.96);
-          const p1 = basePitch * (isKo ? 0.48 : isHurt ? 0.72 : isShout ? 0.88 : 0.82);
-          osc.frequency.setValueAtTime(p0 * (0.95 + Math.random() * 0.1), now);
-          osc.frequency.exponentialRampToValueAtTime(Math.max(45, p1), now + dur);
+          const p0 = basePitch * (isShout ? 1.38 : isHurt ? 1.18 : isKo ? 1.15 : 1.12) * (0.94 + Math.random() * 0.12);
+          const p1 = basePitch * (isKo ? 0.42 : isHurt ? 0.68 : isShout ? 0.90 : 0.80);
 
-          // Dual formant filters ("AH" / "UH" vocal tract resonance)
+          const mix = c.createGain();
+          mix.gain.setValueAtTime(0.001, now);
+          const peak = isKo ? 0.95 : isShout ? 0.88 : isHurt ? 0.72 : 0.56;
+          mix.gain.linearRampToValueAtTime(peak, now + 0.014);
+          mix.gain.setValueAtTime(peak * 0.82, now + dur * 0.35);
+          mix.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          // Wider parallel formant filters so phone speakers reproduce loud vocal grit!
           const f1 = c.createBiquadFilter();
-          f1.type = "bandpass"; f1.Q.value = 3.2;
-          f1.frequency.setValueAtTime(isHurt ? 540 : isKo ? 420 : 760, now);
-          f1.frequency.exponentialRampToValueAtTime(isKo ? 280 : 520, now + dur);
+          f1.type = "bandpass"; f1.Q.value = 1.6;
+          f1.frequency.setValueAtTime(isHurt ? 620 : isKo ? 500 : 880, now);
+          f1.frequency.exponentialRampToValueAtTime(isKo ? 290 : 540, now + dur);
 
           const f2 = c.createBiquadFilter();
-          f2.type = "bandpass"; f2.Q.value = 4.0;
-          f2.frequency.setValueAtTime(isHurt ? 1150 : 1380, now);
-          f2.frequency.exponentialRampToValueAtTime(isKo ? 820 : 1080, now + dur);
+          f2.type = "bandpass"; f2.Q.value = 1.9;
+          f2.frequency.setValueAtTime(isHurt ? 1320 : 1620, now);
+          f2.frequency.exponentialRampToValueAtTime(isKo ? 820 : 1120, now + dur);
 
-          const g = c.createGain();
-          const peak = isKo ? 0.22 : isShout ? 0.20 : isHurt ? 0.16 : 0.13;
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(peak, now + 0.018);
-          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          const g1 = c.createGain(); g1.gain.value = 1.25;
+          const g2 = c.createGain(); g2.gain.value = 0.95;
 
-          osc.connect(f1); osc.connect(f2);
-          f1.connect(g); f2.connect(g);
-          g.connect(master);
-          osc.start(now);
-          osc.stop(now + dur + 0.03);
-          playNoise(dur * 0.8, 1200, 620, peak * 0.45, 2.0, Math.random() * 0.5);
+          const oscA = c.createOscillator();
+          oscA.type = "sawtooth";
+          oscA.frequency.setValueAtTime(p0, now);
+          oscA.frequency.exponentialRampToValueAtTime(Math.max(48, p1), now + dur);
+
+          const oscB = c.createOscillator();
+          oscB.type = isMasked ? "square" : "sawtooth";
+          oscB.frequency.setValueAtTime(p0 * (isMasked ? 0.5 : 1.018), now);
+          oscB.frequency.exponentialRampToValueAtTime(Math.max(36, p1 * (isMasked ? 0.5 : 1.012)), now + dur);
+
+          const oscBGain = c.createGain();
+          oscBGain.gain.value = isMasked ? 0.36 : 0.48;
+
+          oscA.connect(f1); oscA.connect(f2);
+          oscB.connect(oscBGain);
+          oscBGain.connect(f1); oscBGain.connect(f2);
+          f1.connect(g1).connect(mix);
+          f2.connect(g2).connect(mix);
+          mix.connect(voiceBus);
+
+          oscA.start(now); oscB.start(now);
+          oscA.stop(now + dur + 0.04); oscB.stop(now + dur + 0.04);
+
+          // Breathy throat rasp layer
+          playNoise(dur * 0.85, 1650, 680, peak * 0.34, 1.3, Math.random() * 0.6, voiceBus);
         }
 
-        // Low-health battle-royale tension loop (bass pulse + heartbeat + heavy breathing)
+        // Audible phone-speaker-friendly Taiko drum
+        function playTaiko(accent = false) {
+          const g = accent ? 0.62 : 0.40;
+          playTone(accent ? 155 : 132, 48, accent ? 0.24 : 0.17, g, "sine", musicBus);
+          playTone(accent ? 280 : 230, 96, 0.08, g * 0.42, "triangle", musicBus);
+          playNoise(accent ? 0.08 : 0.05, accent ? 950 : 720, 220, g * 0.38, 1.0, Math.random() * 0.5, musicBus);
+        }
+
+        // Dual-beat heartbeat layered with 135Hz upper thump so mobile speakers reproduce it clearly
         function playHeartbeat() {
-          const c = ensureCtx();
-          if (!c) return;
-          const now = c.currentTime;
-          // Lub-DUB double pulse
-          [[0, 68, 36, 0.34], [0.16, 56, 32, 0.25]].forEach(([delay, f0, f1, amp]) => {
-            const osc = c.createOscillator();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(f0, now + delay);
-            osc.frequency.exponentialRampToValueAtTime(f1, now + delay + 0.13);
-            const g = c.createGain();
-            g.gain.setValueAtTime(0.001, now + delay);
-            g.gain.linearRampToValueAtTime(amp, now + delay + 0.015);
-            g.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.16);
-            osc.connect(g).connect(master);
-            osc.start(now + delay);
-            osc.stop(now + delay + 0.18);
+          [[0, 145, 42, 0.62], [0.16, 122, 36, 0.48]].forEach(([delay, f0, f1, amp]) => {
+            playTone(f0, f1, 0.15, amp, "sine", musicBus, delay);
+            playTone(f0 * 1.5, f1 * 1.8, 0.09, amp * 0.32, "triangle", musicBus, delay);
           });
         }
 
         function playBreath(inhale) {
-          playNoise(inhale ? 0.34 : 0.44, inhale ? 420 : 620, inhale ? 980 : 280, inhale ? 0.075 : 0.095, 1.4, Math.random() * 0.4);
+          playNoise(
+            inhale ? 0.30 : 0.38,
+            inhale ? 520 : 880,
+            inhale ? 1320 : 340,
+            inhale ? 0.24 : 0.30,
+            1.1,
+            Math.random() * 0.4,
+            voiceBus
+          );
         }
 
-        function tensionTick() {
-          if (!tensionActive || !enabled) return;
-          const urgency = Math.max(0, Math.min(1, (0.34 - hpRatioRef) / 0.26));
-          const stepMs = Math.round(330 - urgency * 115); // accelerates as HP gets critical!
+        // Full fight background music (D minor cinematic taiko + bass + pluck + low-health battle-royale layer)
+        function musicTick() {
+          if (!musicPlaying || !enabled) return;
+          const urgency = lowHealthActive ? Math.max(0.2, Math.min(1, (0.34 - hpRatioRef) / 0.26)) : 0;
+          const stepMs = lowHealthActive ? Math.round(240 - urgency * 55) : 258; // ~116 BPM -> ~152 BPM low HP!
+          const step16 = musicStep % 16;
 
-          // Tense minor battle-royale bass ostinato (D2, D2, F2, E2, C2, D2...)
-          const riff = [73.4, 73.4, 87.3, 82.4, 65.4, 73.4, 92.5, 82.4];
-          const f = riff[tensionStep % riff.length];
-          playTone(f, f * 0.94, stepMs / 1000 * 0.85, 0.12 + urgency * 0.06, "sawtooth");
+          // Driving Taiko drum pattern
+          if (step16 === 0 || step16 === 6 || step16 === 10) playTaiko(true);
+          else if (step16 === 3 || step16 === 8 || step16 === 12 || step16 === 14) playTaiko(false);
 
-          // Subtle crisp tension tick
-          if (tensionStep % 2 === 1) playNoise(0.04, 3400, 1800, 0.045 + urgency * 0.03, 2.2, 0.1);
-          // Heartbeat every 4 ticks
-          if (tensionStep % 4 === 0) playHeartbeat();
-          // Heavy breathing every 8 ticks (inhale on 0, exhale on 4)
-          if (tensionStep % 8 === 0) playBreath(true);
-          else if (tensionStep % 8 === 4) playBreath(false);
+          // Crisp wooden clapper / hi-hat pulse
+          if (step16 % 2 === 1 || (lowHealthActive && step16 % 1 === 0)) {
+            playNoise(0.036, lowHealthActive ? 4200 : 3100, 1700, lowHealthActive ? 0.18 : 0.11, 1.8, 0.1, musicBus, "highpass");
+          }
 
-          tensionStep++;
-          tensionTimer = setTimeout(tensionTick, stepMs);
+          // Audible dual-harmonic D-minor bass ostinato (sub + 2nd harmonic so phone speakers sing!)
+          const bassRiff = [73.4, 73.4, 87.3, 73.4, 98.0, 87.3, 82.4, 65.4];
+          const bf = bassRiff[Math.floor(musicStep / 2) % bassRiff.length];
+          if (step16 % 2 === 0) {
+            playTone(bf, bf * 0.96, (stepMs * 1.7) / 1000, 0.22 + urgency * 0.08, "sawtooth", musicBus, 0, 580);
+            playTone(bf * 2, bf * 1.94, (stepMs * 1.3) / 1000, 0.20 + urgency * 0.08, "triangle", musicBus, 0, 950);
+          }
+
+          // Dramatic martial-arts synth/shamisen pluck melody on top!
+          const leadRiff = [293.7, 0, 349.2, 329.6, 293.7, 0, 261.6, 293.7, 440.0, 0, 392.0, 349.2, 329.6, 293.7, 261.6, 220.0];
+          const lf = leadRiff[step16];
+          if (lf > 0) {
+            playTone(lf, lf * 0.992, 0.16, 0.15 + urgency * 0.05, "sawtooth", musicBus, 0, 1650);
+          }
+
+          // Low-health battle-royale panic layer: heartbeat + heavy breathing + rising minor tension chord
+          if (lowHealthActive) {
+            if (step16 % 8 === 0) playHeartbeat();
+            if (step16 === 0) playBreath(true);
+            else if (step16 === 8) playBreath(false);
+            if (step16 === 0) playTone(220, 233.1, 0.85, 0.14 + urgency * 0.08, "sawtooth", musicBus, 0, 720);
+          }
+
+          musicStep++;
+          musicTimer = setTimeout(musicTick, stepMs);
+        }
+
+        function startMusicLoop() {
+          if (!enabled || musicPlaying) return;
+          ensureCtx();
+          musicPlaying = true;
+          musicStep = 0;
+          musicTick();
+        }
+
+        function stopMusicLoop() {
+          musicPlaying = false;
+          if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; }
         }
 
         return {
           unlock: ensureCtx,
           isEnabled: () => enabled,
+          isMusicPlaying: () => musicPlaying,
           toggle() {
             enabled = !enabled;
             try { localStorage.setItem("sv_sound", enabled ? "1" : "0"); } catch (_) {}
-            if (enabled) this.tap();
-            else this.stopTension();
+            if (enabled) {
+              ensureCtx();
+              this.tap();
+              if (typeof mode !== "undefined" && mode === "FIGHT") startMusicLoop();
+            } else {
+              stopMusicLoop();
+            }
             return enabled;
+          },
+          setMusicPlaying(active) {
+            if (active && enabled) startMusicLoop();
+            else stopMusicLoop();
           },
           setLowHealth(active, ratio = 0.25) {
             hpRatioRef = ratio;
-            if (active && enabled && !tensionActive) {
-              tensionActive = true;
-              tensionStep = 0;
-              tensionTick();
-            } else if ((!active || !enabled) && tensionActive) {
-              this.stopTension();
-            }
+            lowHealthActive = !!(active && enabled);
           },
           stopTension() {
-            tensionActive = false;
-            if (tensionTimer) { clearTimeout(tensionTimer); tensionTimer = null; }
+            lowHealthActive = false;
           },
-          tap: () => { playTone(660, 520, 0.05, 0.08, "triangle"); },
-          whoosh: () => playNoise(0.14, 1100, 260, 0.18, 1.3),
-          dash() { playNoise(0.24, 2400, 320, 0.25, 1.1); playTone(260, 80, 0.2, 0.14, "triangle"); },
+          tap() {
+            playTone(740, 560, 0.06, 0.26, "triangle");
+            playNoise(0.03, 2600, 1200, 0.12, 1.5);
+          },
+          whoosh() {
+            playNoise(0.15, 1650, 340, 0.44, 1.0);
+            playTone(420, 140, 0.12, 0.18, "triangle");
+          },
+          dash() {
+            playNoise(0.26, 3000, 280, 0.56, 0.9);
+            playTone(540, 110, 0.22, 0.36, "sawtooth", sfxBus, 0, 1400);
+          },
           slam() {
-            playTone(135, 32, 0.45, 0.42, "sine");
-            playTone(92, 28, 0.38, 0.28, "sawtooth");
-            playNoise(0.36, 900, 120, 0.34, 0.8);
+            duckMusic(0.14, 0.34);
+            playTone(175, 36, 0.48, 0.88, "sine");
+            playTone(125, 34, 0.40, 0.62, "sawtooth", sfxBus, 0, 900);
+            playNoise(0.40, 1250, 140, 0.72, 0.7);
           },
           lightHit() {
-            playTone(165, 58, 0.13, 0.32, "sine");
-            playNoise(0.075, 1900, 420, 0.24, 1.2);
+            duckMusic(0.32, 0.10);
+            playTone(230, 72, 0.14, 0.76, "sine");
+            playTone(490, 155, 0.09, 0.52, "triangle");
+            playNoise(0.09, 2600, 620, 0.62, 0.9);
           },
           heavyHit() {
-            playTone(132, 38, 0.22, 0.44, "sine");
-            playTone(220, 75, 0.10, 0.18, "square");
-            playNoise(0.13, 1400, 210, 0.30, 0.9);
+            duckMusic(0.18, 0.22);
+            playTone(175, 44, 0.26, 0.92, "sine");
+            playTone(340, 92, 0.14, 0.68, "sawtooth", sfxBus, 0, 1200);
+            playTone(110, 48, 0.18, 0.45, "square", sfxBus, 0, 650);
+            playNoise(0.16, 2200, 280, 0.76, 0.8);
           },
           block() {
-            playTone(540, 480, 0.12, 0.16, "triangle");
-            playTone(920, 780, 0.10, 0.12, "triangle");
-            playNoise(0.06, 2600, 1200, 0.14, 2.0);
+            playTone(680, 590, 0.13, 0.48, "triangle");
+            playTone(1120, 960, 0.11, 0.38, "triangle");
+            playTone(1580, 1240, 0.08, 0.24, "square", sfxBus, 0, 2400);
+            playNoise(0.08, 3000, 1400, 0.38, 1.8);
           },
           special() {
-            playTone(145, 420, 0.36, 0.26, "sawtooth");
-            playTone(92, 42, 0.42, 0.34, "sine");
-            playNoise(0.34, 700, 2200, 0.26, 1.0);
+            duckMusic(0.15, 0.35);
+            playTone(185, 640, 0.38, 0.62, "sawtooth", sfxBus, 0, 1800);
+            playTone(130, 46, 0.44, 0.78, "sine");
+            playNoise(0.38, 900, 2800, 0.62, 0.9);
           },
           gong() {
-            playTone(196, 192, 0.95, 0.18, "sine");
-            playTone(293.66, 290, 0.9, 0.12, "sine");
-            playTone(415.3, 412, 0.78, 0.08, "sine");
+            duckMusic(0.24, 0.45);
+            playTone(196, 192, 1.15, 0.56, "sine");
+            playTone(293.66, 289, 1.05, 0.42, "triangle");
+            playTone(415.3, 410, 0.92, 0.30, "sine");
+            playTone(562, 554, 0.72, 0.22, "sine");
+            playNoise(0.24, 1800, 420, 0.26, 0.8);
           },
           voiceAttack: (pitch) => playVoice(pitch, "attack"),
           voiceShout: (pitch) => playVoice(pitch, "shout"),
@@ -1503,9 +1675,9 @@
 
           const statusList = [
             [0, "Preparing real-world arenas..."],
-            [20, "Shaping martial arts fighters..."],
-            [42, "Synthesizing combat audio..."],
-            [65, "Tuning rival AI styles..."],
+            [20, "Loading fighter sprites..."],
+            [42, "Mastering combat audio..."],
+            [65, "Tuning Sora's AI styles..."],
             [88, "Igniting shrine lanterns..."],
             [100, "Ready for battle"]
           ];
@@ -1543,6 +1715,12 @@
         loadingRaf = requestAnimationFrame(tickLoad);
       }
 
+      // Bulletproof first-tap global audio unlock (iOS Safari + Android Chrome)
+      const globalUnlock = () => { Sound.unlock(); };
+      ["pointerdown", "touchstart", "mousedown", "click", "keydown"].forEach((evt) => {
+        window.addEventListener(evt, globalUnlock, { capture: true, passive: true });
+      });
+
       document.getElementById("skip-loading-btn").addEventListener("click", () => { Sound.unlock(); Sound.tap(); finishLoading(); });
 
       function runIntro() {
@@ -1556,6 +1734,7 @@
       }
 
       introOverlay.addEventListener("pointerdown", () => {
+        Sound.unlock();
         if (mode !== "INTRO" || introSkipped) return;
         introSkipped = true;
         clearTimeout(introTimer);
@@ -1762,7 +1941,7 @@
           const locked = s.id > unlockedLevel;
           const btn = document.createElement("button");
           btn.className = "stage-chip" + (idx === selectedStageIndex ? " selected" : "") + (locked ? " locked" : "");
-          btn.innerHTML = `<span class="swatch" style="background:${s.enemy.sash}"></span>LV.${s.id} ${s.enemy.name}${locked ? " 🔒" : ""}`;
+          btn.innerHTML = `<span class="swatch" style="background:${s.rim}"></span>LV.${s.id} ${s.enemy.role}${locked ? " 🔒" : ""}`;
           btn.addEventListener("click", () => {
             if (locked) return;
             Sound.tap();
@@ -1850,11 +2029,13 @@
         resultOverlay.classList.add("hidden");
         hud.classList.remove("hidden-ui");
         controls.classList.remove("hidden-ui");
+        Sound.setMusicPlaying(true);
         syncHud();
       }
 
       function goToTitle() {
         Sound.stopTension();
+        Sound.setMusicPlaying(false);
         dangerVignette.classList.remove("active");
         Sound.tap();
         clearInputs();
@@ -1877,17 +2058,20 @@
         if (p) {
           mode = "PAUSED";
           Sound.stopTension();
+          Sound.setMusicPlaying(false);
           clearInputs();
           pauseOverlay.classList.remove("hidden");
         } else {
           mode = "FIGHT";
           pauseOverlay.classList.add("hidden");
+          Sound.setMusicPlaying(true);
         }
       }
 
       function showResult(playerWon, isDraw) {
         mode = "RESULT";
         Sound.stopTension();
+        Sound.setMusicPlaying(false);
         dangerVignette.classList.remove("active");
         clearInputs();
         showBanner("");
@@ -1902,8 +2086,8 @@
             saveProgress();
           }
           sub.textContent = stage.id < STAGES.length
-            ? `${stage.enemy.name} defeated — Level ${stage.id + 1} (${STAGES[stage.id].enemy.name}) unlocked!`
-            : "All 6 rivals defeated. The vendetta is complete!";
+            ? `${stage.enemy.name} defeated — Level ${stage.id + 1} (${STAGES[stage.id].name}) unlocked!`
+            : "All 6 arenas conquered. The vendetta is complete!";
         } else {
           sub.textContent = `${stage.enemy.name} still stands. Try again!`;
         }
@@ -2000,7 +2184,7 @@
             x: lerp(startX, targetX, i / 4),
             y: f.y,
             dir,
-            pose: clonePose(f.pose),
+            poseKey: actionToPoseKey(f.action),
             look: f.look,
             life: 0.28 - i * 0.04,
             maxLife: 0.28,
@@ -2053,7 +2237,7 @@
           spawnFloat("TEMPEST SLAM!", f.x, f.y - 210, "#ff784f", true);
         } else {
           Sound.whoosh();
-          if (Math.random() < 0.65) Sound.voiceAttack(f.look.voicePitch);
+          if (Math.random() < 0.85) Sound.voiceAttack(f.look.voicePitch);
           if (moveName === "CROUCH_KICK") spawnDust(f.x, ARENA.FLOOR_Y, 5, -dir);
         }
         spawnArc(f, moveName);
@@ -2684,218 +2868,80 @@
       window.addEventListener("orientationchange", resizeCanvas);
       resizeCanvas();
 
-      /* -------------------- REALISTIC ATHLETIC FIGHTER RENDERER -------------------- */
-      function drawMuscularLimb(ax, ay, bx, by, rA, rB, fill, shade, rim, isRimPass) {
-        const dx = bx - ax, dy = by - ay;
-        const len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len, ny = dx / len;
-        const midX = (ax + bx) * 0.5, midY = (ay + by) * 0.5;
-        const bulge = Math.max(rA, rB) * 1.18;
-
-        ctx.fillStyle = isRimPass ? rim : fill;
-        ctx.beginPath();
-        ctx.moveTo(ax + nx * rA, ay + ny * rA);
-        ctx.quadraticCurveTo(midX + nx * bulge, midY + ny * bulge, bx + nx * rB, by + ny * rB);
-        ctx.arc(bx, by, rB, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
-        ctx.quadraticCurveTo(midX - nx * bulge, midY - ny * bulge, ax - nx * rA, ay - ny * rA);
-        ctx.arc(ax, ay, rA, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
-        ctx.closePath();
-        ctx.fill();
-
-        if (!isRimPass) {
-          // Muscle shadow contour for 3D depth
-          ctx.strokeStyle = shade;
-          ctx.globalAlpha = 0.48;
-          ctx.lineWidth = Math.max(1.4, rB * 0.36);
-          ctx.beginPath();
-          ctx.moveTo(ax - nx * rA * 0.45, ay - ny * rA * 0.45);
-          ctx.quadraticCurveTo(midX - nx * bulge * 0.55, midY - ny * bulge * 0.55, bx - nx * rB * 0.4, by - ny * rB * 0.4);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
+      /* -------------------- REALISTIC SPRITE FIGHTER RENDERER -------------------- */
+      function drawTintedSprite(img, dx, dy, dw, dh, dir, tintColor, alpha, rot = 0, sx = 1, sy = 1, anchorOffset = 0, footOffset = 0) {
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        const cw = Math.max(2, Math.round(dw));
+        const ch = Math.max(2, Math.round(dh));
+        if (flashCanvas.width !== cw || flashCanvas.height !== ch) {
+          flashCanvas.width = cw;
+          flashCanvas.height = ch;
         }
+        flashCtx.clearRect(0, 0, cw, ch);
+        flashCtx.globalCompositeOperation = "source-over";
+        flashCtx.drawImage(img, 0, 0, cw, ch);
+        flashCtx.globalCompositeOperation = "source-in";
+        flashCtx.fillStyle = tintColor;
+        flashCtx.fillRect(0, 0, cw, ch);
+        flashCtx.globalCompositeOperation = "source-over";
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(dx, dy);
+        if (rot) ctx.rotate(rot);
+        ctx.scale(dir * sx, sy);
+        ctx.drawImage(flashCanvas, -dw * 0.5 - anchorOffset, -dh + footOffset, dw, dh);
+        ctx.restore();
       }
 
-      function drawWrappedHand(x, y, dir, scale, skin, wrap, openHand, isRimPass, rim) {
-        ctx.fillStyle = isRimPass ? rim : skin;
-        if (openHand) {
-          ctx.beginPath(); ctx.ellipse(x + dir * 3 * scale, y, 8 * scale, 5.5 * scale, dir * -0.25, 0, Math.PI * 2); ctx.fill();
-        } else {
-          ctx.beginPath(); ctx.arc(x, y, 7.2 * scale, 0, Math.PI * 2); ctx.fill();
+      function computeSpriteTransform(f, poseKey, dir, worldScale) {
+        const prefix = f.look.spriteKey || "kuro";
+        const key = `${prefix}_${poseKey}`;
+        const meta = SPRITE_META[key] || SPRITE_META[`${prefix}_idle`];
+        const idleMeta = SPRITE_META[`${prefix}_idle`];
+        const unitScale = f.look.standH / idleMeta.origH;
+
+        const dw = meta.origW * unitScale * worldScale;
+        const dh = meta.origH * unitScale * worldScale;
+
+        // Subtle dynamic squash, breathing & tilt so still sprites feel truly alive at 60 FPS!
+        let sx = 1, sy = 1, rot = 0, shiftX = 0, shiftY = 0;
+        const t = f.animClock;
+        if (poseKey === "idle") {
+          const breathe = Math.sin(t * 3.8);
+          sy = 1 + breathe * 0.016;
+          sx = 1 - breathe * 0.008;
+        } else if (poseKey === "walk") {
+          const step = Math.sin(t * 12.5);
+          shiftY = -Math.abs(step) * 8 * worldScale;
+          rot = (f.action === "WALK_BACK" ? -0.05 : 0.045) * dir + step * 0.025 * dir;
+        } else if (poseKey === "punch" || poseKey === "kick") {
+          const mv = MOVES[f.action];
+          const p = mv ? Math.min(1, f.actionTimer / mv.totalDuration) : 0.5;
+          const lunge = p < 0.28 ? p / 0.28 : p < 0.65 ? 1 : 1 - (p - 0.65) / 0.35;
+          sx = 1 + lunge * 0.05;
+          sy = 1 - lunge * 0.025;
+          shiftX = lunge * (f.action === "SPECIAL" ? 26 : 14) * dir * worldScale;
+        } else if (poseKey === "jump") {
+          rot = f.action === "SLAM" ? 0.16 * dir : Math.max(-0.18, Math.min(0.18, f.vy * 0.00018)) * dir;
+          if (f.action === "SLAM") { sx = 1.04; sy = 0.96; }
+        } else if (poseKey === "hit") {
+          rot = -0.08 * dir;
+        } else if (poseKey === "block") {
+          const brace = Math.sin(t * 8) * 0.006;
+          sx = 1.02 + brace;
+          sy = 0.985 - brace;
         }
-        if (!isRimPass) {
-          // Athletic hand/wrist tape wraps
-          ctx.strokeStyle = wrap; ctx.lineWidth = 5 * scale; ctx.lineCap = "round";
-          ctx.beginPath(); ctx.moveTo(x - dir * 7 * scale, y - 3 * scale); ctx.lineTo(x + dir * 1.5 * scale, y - 1 * scale); ctx.stroke();
-          ctx.lineWidth = 3 * scale;
-          ctx.beginPath(); ctx.moveTo(x - dir * 6 * scale, y + 3 * scale); ctx.lineTo(x + dir * 2 * scale, y + 3 * scale); ctx.stroke();
-        }
-      }
-
-      function drawTrouserLeg(hx, hy, kx, ky, fx, fy, scale, fill, accent, boot, isRimPass, rim) {
-        const dx = kx - hx, dy = ky - hy;
-        const len = Math.hypot(dx, dy) || 1;
-        const nx = -dy / len, ny = dx / len;
-        ctx.fillStyle = isRimPass ? rim : fill;
-        ctx.beginPath();
-        ctx.moveTo(hx + nx * 13 * scale, hy + ny * 13 * scale);
-        ctx.quadraticCurveTo((hx + kx) * 0.5 + nx * 17 * scale, (hy + ky) * 0.5 + ny * 17 * scale, kx + nx * 12.5 * scale, ky + ny * 12.5 * scale);
-        ctx.lineTo(fx + nx * 8 * scale, fy - 7 * scale);
-        ctx.lineTo(fx - nx * 9 * scale, fy - 7 * scale);
-        ctx.lineTo(kx - nx * 13 * scale, ky - ny * 13 * scale);
-        ctx.quadraticCurveTo((hx + kx) * 0.5 - nx * 16 * scale, (hy + ky) * 0.5 - ny * 16 * scale, hx - nx * 12 * scale, hy - ny * 12 * scale);
-        ctx.closePath();
-        ctx.fill();
-
-        if (!isRimPass) {
-          ctx.strokeStyle = accent; ctx.globalAlpha = 0.35; ctx.lineWidth = 2 * scale;
-          ctx.beginPath(); ctx.moveTo(hx + nx * 4 * scale, hy); ctx.quadraticCurveTo(kx + nx * 4 * scale, ky, fx + nx * 3 * scale, fy - 8 * scale); ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-        // Foot / martial arts boot
-        ctx.fillStyle = isRimPass ? rim : boot;
-        ctx.beginPath(); ctx.ellipse(fx + (fx >= hx ? 5 : -5) * scale, fy - 2 * scale, 12.5 * scale, 5.8 * scale, 0, 0, Math.PI * 2); ctx.fill();
-      }
-
-      function drawBodyPass(f, pose, dir, look, scaleX, scaleY, rimColor, ox, oy, wx, wy, isRimPass) {
-        const pt = (lx, ly) => [wx(f.x + lx * dir * look.widthScale) + ox, wy(f.y + pose.hipY * look.heightScale + ly * look.heightScale) + oy];
-        const s = scaleX * look.widthScale;
-        const [hx, hy] = pt(0, 0);
-        const [sx, sy] = pt(pose.lean, -54);
-        const [cx, cy] = pt(pose.lean + pose.headX, pose.headY);
-
-        const [beX, beY] = pt(...pose.be), [bhX, bhY] = pt(...pose.bh);
-        const [feX, feY] = pt(...pose.fe), [fhX, fhY] = pt(...pose.fh);
-        const [bkX, bkY] = pt(...pose.bk), [bfX, bfY] = pt(...pose.bf);
-        const [fkX, fkY] = pt(...pose.fk), [ffX, ffY] = pt(...pose.ff);
-
-        // Flash white on impact frame
-        const skinCol = f.flashTimer > 0 && !isRimPass ? "#ffe4be" : look.skin;
-        const topCol  = f.flashTimer > 0 && !isRimPass ? "#ffd9a8" : look.top;
-        const pantCol = f.flashTimer > 0 && !isRimPass ? "#ffd9a8" : look.pants;
-
-        // Flowing cape for Grandmaster boss
-        if (look.hasCape && !isRimPass) {
-          ctx.fillStyle = "#180b10";
-          ctx.beginPath();
-          ctx.moveTo(sx - dir * 12 * s, sy - 4 * s);
-          ctx.quadraticCurveTo(hx - dir * 48 * s, hy + 14 * s, hx - dir * 64 * s + Math.sin(f.animClock * 5) * 12 * s, hy + 68 * s);
-          ctx.lineTo(hx - dir * 18 * s, hy + 52 * s);
-          ctx.closePath();
-          ctx.fill();
+        if (f.action === "VICTORY") {
+          const pulse = Math.sin(t * 4.5);
+          sy = 1.02 + pulse * 0.018;
+          sx = 0.99 - pulse * 0.008;
         }
 
-        // Back arm
-        drawMuscularLimb(sx, sy, beX, beY, 10 * s, 7.6 * s, skinCol, look.skinShade, rimColor, isRimPass);
-        drawMuscularLimb(beX, beY, bhX, bhY, 7.4 * s, 5.4 * s, skinCol, look.skinShade, rimColor, isRimPass);
-        drawWrappedHand(bhX, bhY, dir, s, skinCol, look.wraps, pose.openHand, isRimPass, rimColor);
-
-        // Back leg
-        drawTrouserLeg(hx, hy, bkX, bkY, bfX, bfY, s, pantCol, look.topAccent, look.boots, isRimPass, rimColor);
-
-        // Torso (tactical vest / gi / armored chestplate)
-        ctx.fillStyle = isRimPass ? rimColor : topCol;
-        ctx.beginPath();
-        ctx.moveTo(sx - 21 * s, sy - 6 * s);
-        ctx.quadraticCurveTo(sx, sy - 14 * s, sx + 21 * s, sy - 6 * s);
-        ctx.quadraticCurveTo(sx + 23 * s, sy + 14 * s, hx + 13 * s, hy + 5 * s);
-        ctx.lineTo(hx - 13 * s, hy + 5 * s);
-        ctx.quadraticCurveTo(sx - 23 * s, sy + 14 * s, sx - 21 * s, sy - 6 * s);
-        ctx.closePath();
-        ctx.fill();
-
-        if (!isRimPass) {
-          // Layered chest gear / vest seams / armor plates
-          ctx.fillStyle = look.topAccent;
-          if (look.hasArmor) {
-            ctx.fillRect(sx - 16 * s, sy + 2 * s, 32 * s, 18 * s);
-            ctx.fillStyle = look.sash;
-            ctx.fillRect(sx - 16 * s, sy + 18 * s, 32 * s, 3.5 * s);
-          } else {
-            ctx.beginPath();
-            ctx.moveTo(sx - 11 * s, sy - 5 * s);
-            ctx.lineTo(sx + 11 * s, sy - 5 * s);
-            ctx.lineTo(hx + 7 * s, hy - 8 * s);
-            ctx.lineTo(hx - 7 * s, hy - 8 * s);
-            ctx.closePath();
-            ctx.fill();
-          }
-          // Belt / sash
-          ctx.fillStyle = look.sashDark;
-          ctx.fillRect(hx - 15 * s, hy - 4 * s, 30 * s, 11 * s);
-          ctx.fillStyle = look.sash;
-          ctx.fillRect(hx - 14 * s, hy - 2 * s, 28 * s, 6.5 * s);
-          ctx.beginPath(); ctx.arc(hx + dir * 4 * s, hy + 1 * s, 5 * s, 0, Math.PI * 2); ctx.fill();
-        }
-
-        // Front leg
-        drawTrouserLeg(hx, hy, fkX, fkY, ffX, ffY, s, pantCol, look.topAccent, look.boots, isRimPass, rimColor);
-
-        // Front arm (realistic deltoid, bicep, forearm, armor bracer if armored)
-        drawMuscularLimb(sx, sy + 1 * s, feX, feY, 11 * s, 8.2 * s, skinCol, look.skinShade, rimColor, isRimPass);
-        drawMuscularLimb(feX, feY, fhX, fhY, 8 * s, 5.6 * s, look.hasArmor ? look.topAccent : skinCol, look.skinShade, rimColor, isRimPass);
-        drawWrappedHand(fhX, fhY, dir, s, skinCol, look.wraps, pose.openHand, isRimPass, rimColor);
-
-        // Neck & head
-        drawMuscularLimb(sx, sy - 4 * s, cx, cy + 9 * s, 8.5 * s, 6.4 * s, skinCol, look.skinShade, rimColor, isRimPass);
-        ctx.fillStyle = isRimPass ? rimColor : skinCol;
-        ctx.beginPath(); ctx.ellipse(cx, cy - 2 * s, 15 * s, 17 * s, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(cx, cy + 6 * s); ctx.lineTo(cx + dir * 13 * s, cy + 5 * s); ctx.lineTo(cx + dir * 16.5 * s, cy - 1 * s); ctx.lineTo(cx + dir * 12 * s, cy - 6 * s); ctx.closePath(); ctx.fill();
-
-        if (!isRimPass) {
-          // Subtle facial shadow + beard / visor
-          if (look.hasBeard) {
-            ctx.fillStyle = "rgba(18,14,16,0.65)";
-            ctx.beginPath(); ctx.ellipse(cx + dir * 6 * s, cy + 8 * s, 8 * s, 5.5 * s, 0, 0, Math.PI * 2); ctx.fill();
-          }
-          // Brow & crisp eye
-          ctx.fillStyle = look.hair;
-          ctx.fillRect(cx + dir * 3 * s, cy - 6 * s, dir * 10 * s, 2.4 * s);
-          ctx.fillStyle = look.headgear === "horns" ? "#ffaa2b" : f.isPlayer ? "#ffd166" : look.sash;
-          ctx.beginPath(); ctx.ellipse(cx + dir * 9 * s, cy - 2.5 * s, 2.8 * s, 1.6 * s, dir * -0.15, 0, Math.PI * 2); ctx.fill();
-        }
-
-        // Hair & Headgear
-        ctx.fillStyle = isRimPass ? rimColor : look.hair;
-        if (look.headgear === "headband" || look.headgear === "short") {
-          ctx.beginPath();
-          ctx.moveTo(cx - dir * 15 * s, cy - 5 * s); ctx.lineTo(cx - dir * 18 * s, cy - 16 * s);
-          ctx.lineTo(cx - dir * 5 * s, cy - 22 * s); ctx.lineTo(cx + dir * 13 * s, cy - 17 * s);
-          ctx.lineTo(cx + dir * 16 * s, cy - 7 * s); ctx.closePath(); ctx.fill();
-          if (look.headgear === "headband" && !isRimPass) {
-            ctx.strokeStyle = look.sash; ctx.lineWidth = 5.5 * s; ctx.lineCap = "round";
-            ctx.beginPath(); ctx.moveTo(cx - 15 * s, cy - 6.5 * s); ctx.lineTo(cx + 15 * s, cy - 6.5 * s); ctx.stroke();
-          }
-        } else if (look.headgear === "topknot") {
-          ctx.beginPath(); ctx.arc(cx, cy - 10 * s, 13 * s, Math.PI, 0); ctx.fill();
-          ctx.beginPath(); ctx.arc(cx - dir * 8 * s, cy - 22 * s, 7.5 * s, 0, Math.PI * 2); ctx.fill();
-        } else if (look.headgear === "hair") {
-          const sw = Math.sin(f.animClock * 7.2) * 5.5 * s;
-          ctx.beginPath(); ctx.arc(cx, cy - 9 * s, 14 * s, Math.PI, 0); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(cx - dir * 10 * s, cy - 10 * s); ctx.quadraticCurveTo(cx - dir * 32 * s, cy - 6 * s, cx - dir * 40 * s, cy + 12 * s + sw); ctx.quadraticCurveTo(cx - dir * 24 * s, cy + 20 * s + sw, cx - dir * 8 * s, cy + 5 * s); ctx.closePath(); ctx.fill();
-        } else if (look.headgear === "hat") {
-          ctx.fillStyle = isRimPass ? rimColor : "#a18253";
-          ctx.beginPath(); ctx.moveTo(cx, cy - 30 * s); ctx.lineTo(cx - 38 * s, cy - 7 * s); ctx.lineTo(cx + 38 * s, cy - 7 * s); ctx.closePath(); ctx.fill();
-        } else if (look.headgear === "visor") {
-          ctx.fillStyle = isRimPass ? rimColor : "#15161b";
-          ctx.beginPath(); ctx.moveTo(cx - dir * 16 * s, cy - 4 * s); ctx.lineTo(cx - dir * 14 * s, cy - 22 * s); ctx.lineTo(cx + dir * 14 * s, cy - 18 * s); ctx.lineTo(cx + dir * 17 * s, cy - 5 * s); ctx.closePath(); ctx.fill();
-          if (!isRimPass) { ctx.fillStyle = look.sash; ctx.fillRect(cx + dir * 2 * s, cy - 5 * s, dir * 15 * s, 4.5 * s); }
-        } else if (look.headgear === "horns") {
-          // Oni kabuto helmet + gold curved horns
-          ctx.fillStyle = isRimPass ? rimColor : "#151318";
-          ctx.beginPath(); ctx.arc(cx, cy - 8 * s, 16 * s, Math.PI, 0); ctx.fill();
-          ctx.fillStyle = isRimPass ? rimColor : "#d4af37";
-          ctx.beginPath(); ctx.moveTo(cx - 12 * s, cy - 12 * s); ctx.quadraticCurveTo(cx - 26 * s, cy - 28 * s, cx - 18 * s, cy - 42 * s); ctx.quadraticCurveTo(cx - 12 * s, cy - 26 * s, cx - 5 * s, cy - 16 * s); ctx.closePath(); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(cx + 12 * s, cy - 12 * s); ctx.quadraticCurveTo(cx + 26 * s, cy - 28 * s, cx + 18 * s, cy - 42 * s); ctx.quadraticCurveTo(cx + 12 * s, cy - 26 * s, cx + 5 * s, cy - 16 * s); ctx.closePath(); ctx.fill();
-        }
-      }
-
-      function drawRibbonCurve(nodes, color, baseW, scale) {
-        if (nodes.length < 2) return;
-        ctx.strokeStyle = color; ctx.lineCap = "round"; ctx.lineJoin = "round";
-        for (let i = 0; i < nodes.length - 1; i++) {
-          ctx.lineWidth = Math.max(2, baseW * (1 - (i / (nodes.length - 1)) * 0.62)) * scale;
-          ctx.beginPath(); ctx.moveTo(nodes[i].sx, nodes[i].sy); ctx.lineTo(nodes[i + 1].sx, nodes[i + 1].sy); ctx.stroke();
-        }
+        // Planted foot anchoring (support foot for punch/kick, balanced center for everything else)
+        const anchorFrac = (poseKey === "punch" || poseKey === "kick") ? meta.supportX : meta.torsoX;
+        const drawAnchorOffset = (anchorFrac - 0.5) * dw;
+        return { key, meta, dw, dh, sx, sy, rot, shiftX, shiftY, drawAnchorOffset };
       }
 
       function drawFighter(f, rim, wx, wy, scale) {
@@ -2904,31 +2950,54 @@
         const sf = Math.max(0.32, Math.min(1, 1 - alt / 420));
         const shadowDir = f.x < ARENA.W * 0.5 ? -1 : 1;
 
-        ctx.fillStyle = `rgba(4,2,6,${0.32 * sf})`;
-        ctx.beginPath(); ctx.ellipse(wx(f.x + shadowDir * 44), wy(ARENA.FLOOR_Y + 6), 88 * sf * scale, 10 * sf * scale, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = `rgba(4,2,6,${0.66 * sf})`;
-        ctx.beginPath(); ctx.ellipse(wx(f.x), wy(ARENA.FLOOR_Y), 54 * sf * scale, 9.5 * sf * scale, 0, 0, Math.PI * 2); ctx.fill();
+        // Ground shadow (soft wide directional shadow + dark contact ellipse)
+        ctx.fillStyle = `rgba(4,2,6,${0.34 * sf})`;
+        ctx.beginPath(); ctx.ellipse(wx(f.x + shadowDir * 44), wy(ARENA.FLOOR_Y + 6), 92 * sf * scale, 11 * sf * scale, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = `rgba(4,2,6,${0.68 * sf})`;
+        ctx.beginPath(); ctx.ellipse(wx(f.x), wy(ARENA.FLOOR_Y), (f.action === "KNOCKDOWN" ? 112 : 62) * sf * scale, 10 * sf * scale, 0, 0, Math.PI * 2); ctx.fill();
 
+        // Full Special aura glow behind sprite
         if (f.energy >= ARENA.MAX_ENERGY) {
-          const ar = 118 * (0.86 + 0.14 * Math.sin(ambientTime * 9)) * scale;
-          const ag = ctx.createRadialGradient(wx(f.x), wy(f.y - 98), 0, wx(f.x), wy(f.y - 98), ar);
-          ag.addColorStop(0, "rgba(255,200,50,0.36)"); ag.addColorStop(1, "rgba(255,130,30,0)");
-          ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(wx(f.x), wy(f.y - 98), ar, 0, Math.PI * 2); ctx.fill();
+          const ar = 128 * (0.86 + 0.14 * Math.sin(ambientTime * 9)) * scale;
+          const ag = ctx.createRadialGradient(wx(f.x), wy(f.y - 115), 0, wx(f.x), wy(f.y - 115), ar);
+          ag.addColorStop(0, "rgba(255,200,50,0.42)"); ag.addColorStop(1, "rgba(255,130,30,0)");
+          ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(wx(f.x), wy(f.y - 115), ar, 0, Math.PI * 2); ctx.fill();
         }
 
-        drawRibbonCurve(f.sashTail.map((n) => ({ sx: wx(n.x), sy: wy(n.y) })), f.look.sashDark, 7.5, scale);
-        drawRibbonCurve(f.scarf.map((n) => ({ sx: wx(n.x), sy: wy(n.y) })), f.look.sash, 8.5, scale);
+        const poseKey = actionToPoseKey(f.action);
+        const tr = computeSpriteTransform(f, poseKey, dir, scale);
+        const img = SPRITES[tr.key] || SPRITES[`${f.look.spriteKey}_idle`];
+        const px = wx(f.x) + tr.shiftX;
+        const py = wy(f.y) + tr.shiftY;
+        const footOff = 6 * scale;
 
-        const rCol = f.pose.glow ? "#ffd66b" : rim;
-        ctx.save(); ctx.globalAlpha = 0.68;
-        drawBodyPass(f, f.pose, dir, f.look, scale * 1.02, scale * 1.02, rCol, -dir * 2.4 * scale, -2 * scale, wx, wy, true);
-        ctx.restore();
-        drawBodyPass(f, f.pose, dir, f.look, scale, scale, rCol, 0, 0, wx, wy, false);
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(tr.rot);
+          ctx.scale(dir * tr.sx, tr.sy);
+          // Draw image anchored at bottom foot baseline + exact pose anchorX
+          ctx.drawImage(img, -tr.dw * 0.5 - tr.drawAnchorOffset, -tr.dh + footOff, tr.dw, tr.dh);
+          ctx.restore();
 
-        if (f.pose.shield) {
-          const gx = wx(f.x + f.pose.lean * dir) + dir * 29 * scale, gy = wy(f.y + f.pose.hipY - 38);
-          ctx.strokeStyle = "rgba(96,216,208,0.82)"; ctx.lineWidth = 5 * scale; ctx.lineCap = "round";
-          ctx.beginPath(); const a0 = f.facingRight ? -1.18 : Math.PI - 1.18; ctx.arc(gx, gy, 48 * scale, a0, a0 + 2.36); ctx.stroke();
+          // White/gold silhouette impact flash on hit frame (zero GC cached scratch canvas!)
+          if (f.flashTimer > 0) {
+            const flashAlpha = Math.min(0.68, f.flashTimer * 7.5);
+            drawTintedSprite(img, px, py, tr.dw, tr.dh, dir, "#ffe9be", flashAlpha, tr.rot, tr.sx, tr.sy, tr.drawAnchorOffset, footOff);
+          }
+
+          // Subtle golden aura flash during Special / Slam
+          if (f.action === "SPECIAL" || f.action === "SLAM") {
+            drawTintedSprite(img, px, py, tr.dw, tr.dh, dir, f.action === "SLAM" ? "#ff7a47" : "#ffd166", 0.24, tr.rot, tr.sx, tr.sy, tr.drawAnchorOffset, footOff);
+          }
+        }
+
+        // Crisp guard barrier arc
+        if (isBlocking(f)) {
+          const gx = wx(f.x) + dir * 42 * scale;
+          const gy = wy(f.y - (isCrouching(f) ? 88 : 138));
+          ctx.strokeStyle = "rgba(96,216,208,0.88)"; ctx.lineWidth = 6 * scale; ctx.lineCap = "round";
+          ctx.beginPath(); const a0 = f.facingRight ? -1.18 : Math.PI - 1.18; ctx.arc(gx, gy, 56 * scale, a0, a0 + 2.36); ctx.stroke();
         }
       }
 
@@ -2999,11 +3068,17 @@
           ctx.beginPath(); ctx.arc(wx(d.x), wy(d.y), d.r * worldScale, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Phantom Dash afterimages
+        // Phantom Dash afterimages (tinted transparent sprite silhouettes!)
         for (const ai of afterimages) {
-          ctx.save(); ctx.globalAlpha = Math.max(0, (ai.life / ai.maxLife) * 0.55);
-          drawBodyPass({ x: ai.x, y: ai.y, flashTimer: 0, animClock: ambientTime }, ai.pose, ai.dir, ai.look, worldScale, worldScale, ai.tint, 0, 0, wx, wy, true);
-          ctx.restore();
+          const pKey = ai.poseKey || "idle";
+          const prefix = ai.look.spriteKey || "kuro";
+          const aImg = SPRITES[`${prefix}_${pKey}`] || SPRITES[`${prefix}_idle`];
+          const aMeta = SPRITE_META[`${prefix}_${pKey}`] || SPRITE_META[`${prefix}_idle`];
+          const idleMeta = SPRITE_META[`${prefix}_idle`];
+          const unitScale = ai.look.standH / idleMeta.origH;
+          const dw = aMeta.origW * unitScale * worldScale;
+          const dh = aMeta.origH * unitScale * worldScale;
+          drawTintedSprite(aImg, wx(ai.x), wy(ai.y) + 6 * worldScale, dw, dh, ai.dir, ai.tint, Math.max(0, (ai.life / ai.maxLife) * 0.52));
         }
 
         // Swing arcs
